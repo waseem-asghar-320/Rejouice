@@ -1,0 +1,431 @@
+@font-face {
+    font-family: nb;
+    src: url(./asset/SuisseIntl-Regular.ttf);
+}
+@font-face {
+    font-family: rejuice;
+    src: url(./asset/MomoTrustDisplay-Regular.ttf);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "nb";
+}
+/* 
+html, body{
+    height: 100%;
+    width: 100%;
+} */
+#cursor{
+    height: 7rem;
+    width: 7rem;
+    border-radius: 50%;
+    background-color: #FF5F38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 3;
+}
+#cursor h5{
+    font-family: nb;
+    font-size: 1.2rem;
+    font-weight: 100;
+}
+#page1{
+    height: 100vh;
+    width: 100%;
+    /* background-color: red; */
+    position: relative;
+}
+#page1 video{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: absolute;
+}
+#pageContant{
+    height: 100%;
+    width: 100%;
+    /* background-color: rgb(0, 0, 0); */
+    /* position: relative; */
+    z-index: 4;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    /* padding-bottom: 5rem; */
+}
+.nav{
+    
+}
+nav{
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    width: 100%;
+    /* background-color: red; */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5rem 2.5rem;
+}
+nav h2{
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: 100;
+}
+nav h4{
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: 100;
+}
+#pageContant h1 span{
+    font-family: rejuice;
+    font-size: 24vw;
+    font-weight: 100;
+    display: inline-block;
+}
+
+#page2{
+    height: 100vh;
+    width: 100%;
+    /* background-color: yellow; */
+}
+#topCon{
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+  
+}
+#topCon h2,h3{
+    font-family: rejuice;
+    color: rgb(118, 108, 108);
+    font-weight: 300;
+}
+.elem{
+
+    padding: 3rem;
+    
+}
+.elem h1{
+    font-family: rejuice;
+    font-weight: 300;
+    color: rgb(118, 108, 108);
+    text-align: left;
+}
+
+
+
+/* page 3 styling start */
+#page3{
+    padding: 0 2rem;
+}
+
+#page3-top{
+    padding: 1rem 3rem;
+    /* background-color: red; */
+    text-align: center;
+}
+#page3-top span{
+    background-color: black;
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 5px;
+}
+#page3-top h4{
+    margin: 1rem;
+    
+}
+#page3-top h1{
+    font-size: 3.5rem;
+    font-weight: 200;
+}
+#page3-elem{
+    margin-top: 9rem;
+    height: 75vh;
+    width: 100%;
+    /* background-color: red; */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#page3-elem .box{
+    cursor: pointer;
+    height: 100%;
+    width: 32.5%;
+    /* background-color: burlywood; */
+   position: relative;
+}
+#page3-elem .box video{
+    height: 100%;
+    width: 100%;
+     object-fit: cover;
+    object-position: center;
+}
+#page3-elem .box img{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    object-fit: cover; 
+    object-position: center;
+    transition: all ease 1s;
+
+}
+#page3-elem .box:hover img{
+    opacity: 0;
+}
+
+#page4{
+    /* height: 100%; */
+    width: 100%;
+     /* background: #0e0e0e; just for demo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+
+
+.color-circle {
+    cursor: pointer;
+  width: 300px;
+  height: 300px;
+  position: relative;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,0,150,1), transparent 70%),
+    radial-gradient(circle at 70% 40%, rgba(0,200,255,1), transparent 70%),
+    radial-gradient(circle at 50% 70%, rgba(255,255,0,1), transparent 70%);
+  filter: blur(20px);
+  animation: mix 8s infinite alternate linear;
+  mix-blend-mode: screen;
+}
+.loader-container {
+    cursor: pointer;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    
+}
+
+.loader-wrapper {
+    position: relative; /* Crucial for positioning the text inside */
+    width: 260px; /* Define the size of the whole component */
+    height: 260px;
+    display: flex; /* Use flexbox to center the text */
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- The Spinner Element (The Ring) --- */
+.spinner {
+    /* Define the size of the spinning ring */
+    width: 260px;
+    height: 260px;
+    
+    /* Make it a circle */
+    border-radius: 50%;
+    
+    /* Create the ring effect */
+    border: 8px solid #ccc; /* Light gray border for the base ring */
+    border-top: 8px solid #29b162; /* Green color for the animating top border */
+    
+    /* Apply the animation */
+    animation: spin 1.5s linear infinite;
+    
+    /* Position absolutely to ensure it covers the wrapper area */
+    position: absolute; 
+    top: 0;
+    left: 0;
+}
+
+/* --- The Text Element (Fixed in the Center) --- */
+.loader-text {
+    position: relative; /* Keeps it layered above the spinner */
+    z-index: 10;
+    font-family: sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    
+    /* Center the text vertically if it were multiline */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Take up the full height of the wrapper */
+}
+
+/* --- The Animation Definition (Only the spinner rotates) --- */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes mix {
+  0% {
+    filter: blur(20px) hue-rotate(0deg);
+    transform: scale(1);
+  }
+  100% {
+    filter: blur(40px) hue-rotate(360deg);
+    transform: scale(1.1);
+  }
+}
+
+
+
+
+/* page 5 styling start */
+
+#page5-top{
+    /* background-color: red; */
+    padding: 2rem;
+}
+#page5-top h1{
+    font-size: 6rem;
+    font-family: rejuice;
+    font-weight: 100;
+    border-bottom: 3px solid rgb(168, 162, 162);
+}
+
+
+.slider{
+  width: 100%;
+  /* max-width: 1000px; */
+  overflow: hidden;
+}
+
+.track{
+  display: flex;
+  width: calc(400px * 8);
+  animation: scroll 20s linear infinite;
+}
+
+.slide{
+  width: 400px;
+  flex-shrink: 0;
+}
+
+.slide img{
+    cursor: pointer;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.slider:hover .track{
+  animation-play-state: paused;
+}
+
+
+
+/* footer styling start */
+
+.site-footer {
+    background-color: #1a1a1a; /* Dark background */
+    color: #f0f0f0; /* Light text color */
+    font-family: Arial, sans-serif; /* Use your preferred font */
+    padding: 60px 5%; /* Top/bottom padding and horizontal margin */
+}
+
+/* Wrapper for the columns */
+.footer-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px; /* Space between columns */
+    padding-bottom: 50px;
+    border-bottom: 1px solid #333; /* Separator line */
+    max-width: 1200px; /* Optional: Limit max width */
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1; /* Allows sections to take equal width */
+    min-width: 200px;
+}
+
+.footer-section h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #ff5f38; /* Highlight color for headers */
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a, 
+.footer-contact a {
+    color: #f0f0f0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover, 
+.footer-contact a:hover {
+    color: #ff5f38; /* Hover effect */
+}
+
+/* Contact Section Styling */
+.footer-contact p {
+    margin-bottom: 10px;
+}
+
+.social-links a {
+    margin-right: 15px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+/* --- Bottom Heading Section --- */
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+}
+.footer-bottom h1 span{
+    font-family: rejuice;
+    font-size: 20vw;
+    font-weight: 100;
+    display: inline-block;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .footer-content-wrapper {
+        flex-direction: column; /* Stack columns vertically on mobile */
+        text-align: center;
+    }
+
+    .footer-section h3 {
+        margin-top: 30px;
+    }
+    
+    h1 span {
+        font-size: 15vw; /* Make heading even larger on small screens */
+    }
