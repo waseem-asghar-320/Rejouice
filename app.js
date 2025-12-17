@@ -96,7 +96,17 @@ page2Animation();
 let tl = gsap.timeline()
 
 tl.from("#pageContant h1 span",{
-  y:100,
+  y:-100,
   opacity:0,
   stagger:0.2,
+})
+
+
+
+let tll = gsap.timeline()
+
+tll.from(".footer-bottom h1 span",{
+  x:100,
+  opacity:0,
+  stagger:0.5,
 })
